@@ -1,0 +1,13 @@
+﻿@model ProductType
+
+<form method="post" asp-action="Create">
+    <div class="row mb-3 ">
+        <div class="col-md-9">
+            <input asp-for="Name" class="form-control" placeholder="Enter type name..." />
+        </div>
+        <div class="col-md-3">
+            <button type="submit" class="btn btn-primary w-100">Add new type</button>
+        </div>
+    </div>
+    <span asp-validation-for="Name" class="text-danger"></span>
+</form>

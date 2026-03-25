@@ -1,0 +1,31 @@
+﻿using E_Commerce.Domain.Contracts;
+using StackExchange.Redis;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace E_Commerce.Persistence.Repositories
+{
+    public class CacheRepository : ICacheRepository
+    {
+        private readonly IDatabase _database;
+        public CacheRepository(IConnectionMultiplexer connection)
+        {
+            _database = connection.GetDatabase();
+        }
+
+        public async Task<string?> GetAsync(string CacheKey)
+        {
+            var chacheValue = await _database.StringGetAsync(CacheKey);
+            if (chacheValue.IsNullOrEmpty) return null;
+            return chacheValue.ToString();
+        }
+
+        public async Task SetAsync(string CacheKey, string CacheValue, TimeSpan TimeToLive)
+        {
+            await _database.StringSetAsync(CacheKey, CacheValue, TimeToLive);
+        }
+    }
+}
